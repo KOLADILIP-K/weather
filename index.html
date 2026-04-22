@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-Time Weather, Simplified. A premium weather web application powered by open APIs.">
+    <title>WeatherX | Real-Time Weather</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb primary"></div>
+        <div class="glow-orb secondary"></div>
+    </div>
+
+    <!-- 1. Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Weather<span class="text-accent">X</span></a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#dashboard">Forecast</a>
+                <a href="#api">API</a>
+                <a href="#contact" class="btn-primary-sm">Contact Us</a>
+            </nav>
+            <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge">Live Weather Coverage</div>
+                    <h1 class="hero-title">Real-Time Weather,<br> <span class="text-gradient">Simplified 🌤</span></h1>
+                    <p class="hero-subtitle">Get accurate, up-to-the-minute atmospheric insights powering modern logistics and daily life, engineered for scale.</p>
+                    
+                    <div class="search-wrapper glass-panel">
+                        <form id="search-form" class="search-form">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="search-input" placeholder="Search for a city (e.g., Tokyo, London)..." autocomplete="off" required>
+                            <button type="submit" class="btn-primary">Search</button>
+                        </form>
+                        <div id="search-results" class="search-results glass-panel hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Current Weather Dashboard & 4. Forecast -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <!-- Current Weather Card -->
+                    <div class="current-weather-card glass-panel" id="current-weather-card">
+                        <div class="card-header">
+                            <div>
+                                <h2 id="location-name" class="location-name">Bengaluru, IN</h2>
+                                <p id="location-date" class="location-date">Loading data...</p>
+                            </div>
+                            <div class="live-indicator">
+                                <span class="pulse"></span> Live
+                            </div>
+                        </div>
+                        <div class="weather-main">
+                            <div class="temp-wrapper">
+                                <span id="current-temp" class="current-temp">--°</span>
+                                <span class="temp-unit">C</span>
+                            </div>
+                            <div class="weather-condition">
+                                <img id="weather-icon" src="https://openweathermap.org/img/wn/02d@2x.png" alt="Weather Condition" class="condition-icon" style="display:none;">
+                                <p id="current-condition" class="condition-text">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="weather-metrics">
+                            <div class="metric">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                                <div>
+                                    <span class="metric-label">Wind</span>
+                                    <span id="current-wind" class="metric-value">-- km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="loading-overlay" class="loading-overlay active">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+
+                    <!-- Forecast Section -->
+                    <div class="forecast-card glass-panel">
+                        <div class="card-header">
+                            <h3>Next 5 Days</h3>
+                        </div>
+                        <div id="forecast-list" class="forecast-list">
+                            <!-- Populated via JS -->
+                            <p class="placeholder-text">Forecast loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Engineered for Excellence</h2>
+                    <p>Experience weather trailing designed for modern enterprises.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Real-time Data</h3>
+                        <p>Sub-second latency providing updates instantly to the frontend.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Accurate Forecasts</h3>
+                        <p>Powered by global meteorological models combining deterministic data.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon">🔌</div>
+                        <h3>API Powered</h3>
+                        <p>Built directly over the robust free tier of Open-Meteo systems.</p>
+                    </div>
+                    <div class="feature-card glass-panel">
+                        <div class="feature-icon">✨</div>
+                        <h3>Clean UI</h3>
+                        <p>Actionable metrics presented without the typical clutter.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                </div>
+                <div class="steps-container">
+                    <div class="step glass-panel">
+                        <div class="step-num">01</div>
+                        <h4>Enter Location</h4>
+                        <p>Type your target city or area globally via our geocoding search.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step glass-panel">
+                        <div class="step-num">02</div>
+                        <h4>Fetch API</h4>
+                        <p>Client requests high-precision telemetry metrics directly via fetch.</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step glass-panel">
+                        <div class="step-num">03</div>
+                        <h4>Display Results</h4>
+                        <p>Dynamic glass layer renders responsive DOM elements live.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. API Section -->
+        <section id="api" class="api-section">
+            <div class="container">
+                <div class="api-content grid-2">
+                    <div class="api-text">
+                        <h2>Developer Ready</h2>
+                        <p>Our dashboard leverages the highly performant Open-Meteo V1 API. It operates entirely without API keys or authentication requirements while delivering production-grade reliability.</p>
+                        <a href="https://open-meteo.com/en/docs" target="_blank" class="btn-outline">View Documentation</a>
+                    </div>
+                    <div class="api-code glass-panel">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="code-title">fetch-weather.js</span>
+                        </div>
+                        <pre><code><span class="token-keyword">async function</span> <span class="token-function">getWeather</span>(lat, lon) {
+  <span class="token-keyword">const</span> url <span class="token-operator">=</span> <span class="token-string">`https://api.open-meteo.com/v1/forecast?latitude=<span class="token-variable">${lat}</span>&longitude=<span class="token-variable">${lon}</span>&current_weather=true`</span>;
+  
+  <span class="token-keyword">const</span> response <span class="token-operator">=</span> <span class="token-keyword">await</span> <span class="token-function">fetch</span>(url);
+  <span class="token-keyword">if</span> (!response.ok) <span class="token-keyword">throw new</span> <span class="token-class-name">Error</span>(<span class="token-string">'API Error'</span>);
+  
+  <span class="token-keyword">return await</span> response.<span class="token-function">json</span>();
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Loved by Professionals</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card glass-panel">
+                        <div class="stars">★★★★★</div>
+                        <p>"The latency is incredible. It looks like a premium SaaS product with functionality that exceeds expectations."</p>
+                        <div class="author">
+                            <div class="avatar">👨‍💻</div>
+                            <div>
+                                <strong>Jane Doe</strong>
+                                <span>Lead Logistics Manager</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-panel">
+                        <div class="stars">★★★★★</div>
+                        <p>"Finally, a weather dashboard that doesn't feel cluttered. The dark aesthetics save my eyes during late-night analysis."</p>
+                        <div class="author">
+                            <div class="avatar">👩‍🔬</div>
+                            <div>
+                                <strong>John Smith</strong>
+                                <span>Meteorological Analyst</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid glass-panel">
+                    <div class="stat-item">
+                        <div class="stat-value text-gradient">10K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-gradient">99.9%</div>
+                        <div class="stat-label">Uptime SLA</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-gradient">< 50ms</div>
+                        <div class="stat-label">API Latency</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value text-gradient">1M+</div>
+                        <div class="stat-label">Daily Hits</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-accordion glass-panel">
+                    <!-- FAQ Items populated by HTML/JS -->
+                    <div class="faq-item">
+                        <button class="faq-question">What data provider powers WeatherX? <span class="arrow">↓</span></button>
+                        <div class="faq-answer">
+                            <p>We use Open-Meteo, a powerful, open-source weather API that aggregates various high-resolution weather models from providers globally without requiring API keys.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How frequently is the data updated? <span class="arrow">↓</span></button>
+                        <div class="faq-answer">
+                            <p>The current weather metrics are typically refreshed every 15 minutes, allowing you to monitor real-time atmospheric conditions reliably.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I use this for commercial purposes? <span class="arrow">↓</span></button>
+                        <div class="faq-answer">
+                            <p>Yes, Open-Meteo's free tier supports non-commercial use up to 10k calls daily. For higher enterprise limits, we offer dedicated tiers leveraging their commercial network.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-card glass-panel grid-2">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <p>Have questions about integrating our weather metrics into your workflow? Drop a message.</p>
+                        <ul class="contact-details">
+                            <li>📧 hello@weatherx.example.com</li>
+                            <li>📍 Tech Hub, Silicon Valley, CA</li>
+                        </ul>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required class="glass-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" required class="glass-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required class="glass-input"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Weather<span class="text-accent">X</span></a>
+                <p>Enterprise-grade weather metrics directly in your browser.</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Platform</h4>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#api">API Docs</a>
+                    <a href="#">Status</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 WeatherX Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Functionality -->
+    <script src="script.js"></script>
+</body>
+</html>
